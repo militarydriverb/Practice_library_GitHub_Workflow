@@ -45,22 +45,22 @@ jobs:
 
     - name: Run migrations
       env:
-        NAME: library_project
-        USER: postgres
-        PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
-        HOST: localhost
-        PORT: 5432
+        DB_NAME: library_project
+        DB_USER: postgres
+        DB_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        DB_HOST: localhost
+        DB_PORT: 5432
         SECRET_KEY: ${{ secrets.SECRET_KEY }}
         DEBUG: 'True'
       run: python manage.py migrate
 
     - name: Run tests
       env:
-        NAME: library_project
-        USER: postgres
-        PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
-        HOST: localhost
-        PORT: 5432
+        DB_NAME: library_project
+        DB_USER: postgres
+        DB_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        DB_HOST: localhost
+        DB_PORT: 5432
         SECRET_KEY: ${{ secrets.SECRET_KEY }}
         DEBUG: 'True'
       run: python manage.py test
