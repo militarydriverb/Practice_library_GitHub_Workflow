@@ -141,5 +141,5 @@ jobs:
             docker pull ${{ secrets.DOCKER_USERNAME }}/library_project:${{ github.sha }}
             docker stop library_project || true
             docker rm library_project || true
-            docker run -d --name library_project -p 80:8000 ${{ secrets.DOCKER_USERNAME }}/library_project:${{ github.sha }}
+            docker run -d --name library_project -p 8080:8000 ${{ secrets.DOCKER_USERNAME }}/library_project:${{ github.sha }}
           EOF
