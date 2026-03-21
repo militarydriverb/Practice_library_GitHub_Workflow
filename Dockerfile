@@ -21,9 +21,9 @@ RUN poetry config virtualenvs.create false \
 # Копируем весь проект
 COPY . .
 
-# Создаем и даем права на директориб для  статических файлов
-RUN mkdir -p/app/staticfiles && chmod -R 755 /app/staticfiles
+# Создаем и даем права на директорию для статических файлов
+RUN mkdir -p /app/staticfiles && chmod -R 755 /app/staticfiles
 
 EXPOSE 8000
 
-CMD["sh", "-c", "python manage.py collectstatic --noiput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
