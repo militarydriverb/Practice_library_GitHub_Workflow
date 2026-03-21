@@ -16,7 +16,8 @@ dependencies = [
     "django-redis",
     "gunicorn",
     "asgiref (>=3.11.1,<4.0.0)",
-    "psycopg2-binary (>=2.9.11,<3.0.0)"
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)"
 ]
 
 
