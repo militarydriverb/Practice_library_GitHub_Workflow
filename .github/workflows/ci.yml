@@ -6,6 +6,23 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    # Запускаем PostgreSQL как сервис
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: library_project
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        ports:
+          - 5432:5432
+        # Ждем, пока база будет готова к работе
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
     - name: Check out code
       uses: actions/checkout@v3
@@ -23,11 +40,27 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install poetry
-        poetry config virtualenvs.create false  # Важно: ставим пакеты прямо в систему CI
+        poetry config virtualenvs.create false
         poetry install --no-interaction --no-root
 
     - name: Run migrations
+      env:
+        NAME: library_project
+        USER: postgres
+        PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        HOST: localhost
+        PORT: 5432
+        SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        DEBUG: 'True'
       run: python manage.py migrate
 
     - name: Run tests
+      env:
+        NAME: library_project
+        USER: postgres
+        PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        HOST: localhost
+        PORT: 5432
+        SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        DEBUG: 'True'
       run: python manage.py test
