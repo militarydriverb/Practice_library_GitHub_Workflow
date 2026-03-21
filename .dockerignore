@@ -23,7 +23,7 @@ env/
 *~
 
 # Poetry
-poetry.lock
+# poetry.lock - НУЖЕН для Docker сборки!
 
 # Environment variables
 .env
