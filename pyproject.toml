@@ -14,7 +14,8 @@ dependencies = [
     "pillow (>=12.1.0,<13.0.0)",
     "redis (>=7.1.0,<8.0.0)",
     "django-redis",
-    "gunicorn"
+    "gunicorn",
+    "asgiref (>=3.11.1,<4.0.0)"
 ]
 
 
